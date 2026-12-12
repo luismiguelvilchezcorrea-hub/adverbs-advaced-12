@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Adverb Detectives | B2 Grammar Challenge</title>
+<style>
+  :root{
+    --navy:#24364b; --navy2:#17283d; --coral:#cf827a; --pale:#f3f5f7;
+    --line:#d9e0e6; --green:#2f8b67; --red:#bd5454; --white:#fff;
+    --shadow:0 12px 30px rgba(28,45,65,.10);
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; color:var(--navy2);
+    font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+    background:linear-gradient(135deg,#edf1f4 0%,#f8f8f7 48%,#e8edf1 100%);
+  }
+  .wrap{max-width:1100px;margin:0 auto;padding:28px 18px 60px}
+  .hero{
+    position:relative; overflow:hidden; border-radius:26px; padding:34px 34px 30px;
+    color:white; background:linear-gradient(115deg,#1d3047,#344b63);
+    box-shadow:var(--shadow);
+  }
+  .hero:after{
+    content:"";position:absolute;width:300px;height:300px;border:1px solid rgba(255,255,255,.13);
+    border-radius:50%;right:-65px;top:-135px;box-shadow:0 0 0 35px rgba(255,255,255,.035),0 0 0 75px rgba(255,255,255,.025)
+  }
+  .eyebrow{font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;color:#e9c5c0;font-weight:800}
+  h1{font-size:clamp(2rem,5vw,3.5rem);line-height:1.03;margin:12px 0 10px;letter-spacing:-.04em}
+  .hero p{max-width:720px;margin:0;color:#e5ebf0;font-size:1.03rem;line-height:1.6}
+  .hero-tags{display:flex;flex-wrap:wrap;gap:9px;margin-top:20px}
+  .tag{border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.09);border-radius:999px;padding:7px 12px;font-size:.82rem}
+  .topbar{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:22px 2px 12px}
+  .progress-label{font-weight:800}
+  .progress-count{color:#667587;font-size:.9rem}
+  .progress{height:10px;background:#dce3e9;border-radius:99px;overflow:hidden;margin-bottom:24px}
+  .progress-fill{height:100%;width:0;background:linear-gradient(90deg,#cf827a,#e2aa85);transition:width .3s ease}
+  .mission{
+    background:rgba(255,255,255,.92);border:1px solid var(--line);border-radius:22px;
+    padding:23px;margin:18px 0;box-shadow:var(--shadow)
+  }
+  .mission-head{display:flex;align-items:flex-start;gap:13px;margin-bottom:17px}
+  .mission-number{
+    flex:0 0 42px;height:42px;border-radius:13px;background:#e9eef3;color:var(--navy);
+    display:grid;place-items:center;font-weight:900
+  }
+  h2{font-size:1.3rem;margin:0 0 5px}
+  .mission-head p{margin:0;color:#718092;font-size:.92rem}
+  .question{
+    border:1px solid #e2e7ec;border-radius:16px;padding:17px;margin:13px 0;background:#fff
+  }
+  .qtop{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+  .qnum{font-size:.76rem;text-transform:uppercase;letter-spacing:.1em;color:#8793a1;font-weight:800}
+  .qtext{font-size:1rem;line-height:1.55;font-weight:750;margin:7px 0 13px}
+  .options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+  button.option{
+    border:1px solid #dbe2e8;background:#f8fafb;border-radius:12px;padding:11px 13px;
+    text-align:left;color:var(--navy2);font:inherit;font-size:.93rem;line-height:1.4;cursor:pointer;
+    transition:.16s ease
+  }
+  button.option:hover:not(:disabled){border-color:#899bad;background:#f0f4f7;transform:translateY(-1px)}
+  button.option:focus-visible,.primary:focus-visible,.secondary:focus-visible{outline:3px solid #e2a19a;outline-offset:2px}
+  button.option:disabled{cursor:default;opacity:1}
+  button.option.correct{border-color:#71b69a;background:#eaf6f0;color:#205c45}
+  button.option.wrong{border-color:#d99595;background:#fff0f0;color:#963e3e}
+  .feedback{min-height:22px;margin-top:10px;font-size:.88rem;font-weight:700}
+  .feedback.good{color:var(--green)} .feedback.bad{color:var(--red)}
+  .mission-status{font-size:.82rem;color:#7c8997;margin-left:auto;white-space:nowrap}
+  .footer-actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:26px 0}
+  .primary,.secondary{
+    border:0;border-radius:13px;padding:13px 20px;font:inherit;font-weight:800;cursor:pointer
+  }
+  .primary{background:var(--navy);color:#fff;box-shadow:0 7px 16px rgba(36,54,75,.18)}
+  .primary:disabled{opacity:.45;cursor:not-allowed}
+  .secondary{background:#fff;color:var(--navy);border:1px solid #cfd8e0}
+  .hint{text-align:center;color:#748293;font-size:.88rem;margin:0 0 10px}
+  .result{
+    display:none;text-align:center;position:relative;overflow:hidden;
+    background:#fff;border:2px solid #d8e5dd;border-radius:26px;padding:32px 22px;margin-top:25px;
+    box-shadow:var(--shadow)
+  }
+  .result.show{display:block;animation:pop .55s ease both}
+  @keyframes pop{0%{transform:scale(.92);opacity:0}100%{transform:scale(1);opacity:1}}
+  .trophy{font-size:4rem;line-height:1.2}
+  .result h2{font-size:clamp(1.7rem,4vw,2.5rem);margin:8px 0}
+  .score{font-size:clamp(2.6rem,7vw,4.5rem);font-weight:950;color:var(--green);letter-spacing:-.05em}
+  .result p{color:#657487;line-height:1.6}
+  .score-pill{display:inline-block;background:#edf6f0;color:#28684f;border-radius:999px;padding:8px 14px;font-weight:850}
+  .confetti{position:fixed;top:-20px;width:9px;height:14px;z-index:9999;pointer-events:none;animation:fall linear forwards}
+  @keyframes fall{to{transform:translateY(110vh) rotate(760deg);opacity:.9}}
+  .smallprint{text-align:center;color:#8793a1;font-size:.78rem;margin-top:28px}
+  @media(max-width:650px){
+    .wrap{padding:15px 11px 38px}.hero{padding:25px 20px}.mission{padding:16px}
+    .options{grid-template-columns:1fr}.topbar{align-items:flex-start;flex-direction:column}
+    .mission-status{margin-left:0}.qtop{flex-direction:column}
+  }
+  @media print{
+    body{background:#fff}.hero{box-shadow:none}.mission{box-shadow:none;break-inside:avoid}
+    .footer-actions,.smallprint{display:none}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <div class="eyebrow">B2 English · Interactive grammar practice</div>
+    <h1>ADVERB<br>DETECTIVES</h1>
+    <p>Investigate adverbs, fix word order and choose the most natural sentence. Complete all three missions to unlock your final score and celebration!</p>
+    <div class="hero-tags">
+      <span class="tag">3 missions</span><span class="tag">17 questions</span><span class="tag">Instant feedback</span><span class="tag">Final celebration</span>
+    </div>
+  </header>
+
+  <div class="topbar">
+    <div class="progress-label">Your investigation progress</div>
+    <div class="progress-count" id="progressCount">0 of 17 completed</div>
+  </div>
+  <div class="progress"><div class="progress-fill" id="progressFill"></div></div>
+
+  <section class="mission" id="mission1">
+    <div class="mission-head">
+      <div class="mission-number">01</div>
+      <div><h2>Mission 1 · Identify the adverb</h2><p>Choose the function of the bold adverb or adverbial expression.</p></div>
+      <div class="mission-status" id="status1">0/4 completed</div>
+    </div>
+    <div id="questions1"></div>
+  </section>
+
+  <section class="mission" id="mission2">
+    <div class="mission-head">
+      <div class="mission-number">02</div>
+      <div><h2>Mission 2 · Fix the word order</h2><p>Select the grammatically correct version of each sentence.</p></div>
+      <div class="mission-status" id="status2">0/8 completed</div>
+    </div>
+    <div id="questions2"></div>
+  </section>
+
+  <section class="mission" id="mission3">
+    <div class="mission-head">
+      <div class="mission-number">03</div>
+      <div><h2>Mission 3 · Choose the natural position</h2><p>Complete each sentence using the correct adverb placement.</p></div>
+      <div class="mission-status" id="status3">0/5 completed</div>
+    </div>
+    <div id="questions3"></div>
+  </section>
+
+  <p class="hint" id="finishHint">Answer all 17 questions to reveal your score and unlock the celebration.</p>
+  <div class="footer-actions">
+    <button class="primary" id="finishBtn" disabled>Finish all missions</button>
+    <button class="secondary" id="restartBtn">Start again</button>
+  </div>
+
+  <section class="result" id="result" aria-live="polite">
+    <div class="trophy" id="trophy">🏆</div>
+    <div class="eyebrow" style="color:#9b6b66">Investigation completed</div>
+    <h2 id="resultTitle">Amazing work, Adverb Detective!</h2>
+    <div class="score" id="finalScore">0/17</div>
+    <div class="score-pill" id="percentage">0% correct</div>
+    <p id="resultMessage">You have completed every mission.</p>
+    <button class="primary" id="playAgainBtn">Play again</button>
+  </section>
+
+  <div class="smallprint">ADVERB DETECTIVES · B2 GRAMMAR CHALLENGE</div>
+</div>
+
+<script>
+const activities = {
+  questions1: [
+    {q:'She <u>usually</u> studies at night.',opts:['Adverb of manner','Adverb of frequency','Adverb of degree','Sentence adverb'],a:1,why:'“Usually” tells us how often she studies.'},
+    {q:'He drives <u>carefully</u>.',opts:['Adverb of manner','Adverb of frequency','Adverb of degree','Sentence adverb'],a:0,why:'“Carefully” describes how he drives.'},
+    {q:'It is <u>extremely</u> important.',opts:['Adverb of manner','Adverb of frequency','Adverb of degree','Sentence adverb'],a:2,why:'“Extremely” shows the intensity of “important”.'},
+    {q:'<u>Fortunately</u>, nobody was injured.',opts:['Adverb of manner','Adverb of frequency','Adverb of degree','Sentence adverb'],a:3,why:'“Fortunately” comments on the whole situation.'}
+  ],
+  questions2: [
+    {q:'I will go hopefully there tomorrow.',opts:['Hopefully, I will go there tomorrow.','I will go there hopefully tomorrow there.','I will hopefully there go tomorrow.','I will go hopefully tomorrow there.'],a:0,why:'A sentence adverb such as “hopefully” can introduce the sentence and is followed by a comma.'},
+    {q:"I even don't like new gadgets.",opts:["I even don't like new gadgets.","I don't even like new gadgets.","I don't like even new gadgets.","Even I don't like new gadgets."],a:1,why:'“Even” comes before the word or phrase it emphasizes. Here it emphasizes “like”/the idea of liking.'},
+    {q:'He agreed to finally manufacture the product.',opts:['He agreed finally to manufacture the product.','He agreed to manufacture finally the product.','He finally agreed to manufacture the product.','Finally he agreed manufacture to the product.'],a:2,why:'“Finally” naturally comes before the main verb “agreed” in this sentence.'},
+    {q:'She seldom is without a camera.',opts:['She seldom without a camera is.','Seldom she is without a camera.','She is seldom without a camera.','She is without seldom a camera.'],a:2,why:'Frequency adverbs usually come after the verb “be”.'},
+    {q:'I saw them in July in London.',opts:['I saw them in London in July.','I saw in July them in London.','I in July saw them in London.','I saw them in July London in.'],a:0,why:'Place usually comes before time when both appear at the end of a sentence.'},
+    {q:'Choose the sentence that is already correct.',opts:['I need to practise more clearly.','I need more clearly to practise.','I more clearly need to practise.','I need to more practise clearly.'],a:0,why:'“Clearly” modifies “practise” and is correctly placed after the verb phrase.'},
+    {q:"He's told me the news just.",opts:["He's told just me the news.","He's just told me the news.","Just he's told me the news.","He's told me just the news."],a:1,why:'“Just” commonly appears in mid position, after the auxiliary “has” (here contracted in “he’s”).'},
+    {q:"It's not the right time probably to ask.",opts:["It's probably not the right time to ask.","It's not probably the right time to ask.","Probably it's not the right time ask to.","It's not the time right probably to ask."],a:0,why:'“Probably” is placed before the main phrase it modifies, after “be” in this sentence.'}
+  ],
+  questions3: [
+    {q:'She _____ goes to the gym after work.',opts:['always','goes always','is always go'],a:0,why:'Frequency adverbs usually come before the main verb: “always goes”.'},
+    {q:'He is _____ prepared for meetings.',opts:['carefully','always','prepares always'],a:1,why:'With the verb “be”, a frequency adverb usually comes after the verb: “is always”.'},
+    {q:'They have _____ finished their project.',opts:['probably','finished probably','probably have'],a:0,why:'With an auxiliary verb, “probably” usually goes after the first auxiliary: “have probably finished”.'},
+    {q:'She answered the question _____.',opts:['confidently','confidently answered','answered confidently usually'],a:0,why:'An adverb of manner often appears after the verb and its object.'},
+    {q:'_____ , this plan should work.',opts:['Theoretically','Theoretical','Theory'],a:0,why:'“Theoretically” is a sentence adverb introducing the speaker’s viewpoint.'}
+  ]
+};
+
+const answers = {};
+const totals = {questions1:4, questions2:8, questions3:5};
+let completed = 0;
+let finished = false;
+
+function escapeHtml(s){
+  return s.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+function renderGroup(key, targetId, startNumber){
+  const target = document.getElementById(targetId);
+  activities[key].forEach((item,index)=>{
+    const id = key+'_'+index;
+    const card = document.createElement('div');
+    card.className = 'question';
+    card.id = 'card_'+id;
+    const options = item.opts.map((option,j)=>`
+      <button class="option" type="button" data-q="${id}" data-option="${j}">
+        <strong>${String.fromCharCode(65+j)}.</strong> ${escapeHtml(option)}
+      </button>`).join('');
+    card.innerHTML = `
+      <div class="qtop"><div class="qnum">Question ${startNumber+index}</div></div>
+      <div class="qtext">${item.q}</div>
+      <div class="options">${options}</div>
+      <div class="feedback" id="feedback_${id}" aria-live="polite"></div>`;
+    target.appendChild(card);
+  });
+}
+renderGroup('questions1','questions1',1);
+renderGroup('questions2','questions2',5);
+renderGroup('questions3','questions3',13);
+
+document.addEventListener('click', event=>{
+  const btn = event.target.closest('button.option');
+  if(!btn || finished) return;
+  const id = btn.dataset.q;
+  if(Object.prototype.hasOwnProperty.call(answers,id)) return;
+  const [group,indexText] = id.split('_');
+  const index = Number(indexText);
+  const item = activities[group][index];
+  const chosen = Number(btn.dataset.option);
+  const isCorrect = chosen === item.a;
+  answers[id] = {chosen,correct:isCorrect};
+  const card = document.getElementById('card_'+id);
+  card.querySelectorAll('button.option').forEach((option,j)=>{
+    option.disabled = true;
+    if(j===item.a) option.classList.add('correct');
+    if(j===chosen && !isCorrect) option.classList.add('wrong');
+  });
+  const feedback = document.getElementById('feedback_'+id);
+  feedback.className = 'feedback '+(isCorrect?'good':'bad');
+  feedback.textContent = (isCorrect?'Correct! ':'Not quite. ')+item.why;
+  updateProgress();
+});
+
+function updateProgress(){
+  completed = Object.keys(answers).length;
+  const total = 17;
+  document.getElementById('progressCount').textContent = `${completed} of ${total} completed`;
+  document.getElementById('progressFill').style.width = `${completed/total*100}%`;
+  document.getElementById('status1').textContent = `${countGroup('questions1')}/4 completed`;
+  document.getElementById('status2').textContent = `${countGroup('questions2')}/8 completed`;
+  document.getElementById('status3').textContent = `${countGroup('questions3')}/5 completed`;
+  document.getElementById('finishBtn').disabled = completed !== total;
+  document.getElementById('finishHint').textContent = completed===total
+    ? 'All missions completed! Click “Finish all missions” to reveal your result.'
+    : `Answer all 17 questions to reveal your score. ${total-completed} question(s) remaining.`;
+}
+function countGroup(group){
+  return Object.keys(answers).filter(key=>key.startsWith(group+'_')).length;
+}
+function launchConfetti(){
+  const colors=['#cf827a','#e5b45d','#6f9bb8','#80b99a','#9b88c8','#f0d7d1'];
+  for(let i=0;i<95;i++){
+    const piece=document.createElement('div');
+    piece.className='confetti';
+    piece.style.left=Math.random()*100+'vw';
+    piece.style.background=colors[Math.floor(Math.random()*colors.length)];
+    piece.style.animationDuration=(2.4+Math.random()*2.4)+'s';
+    piece.style.animationDelay=(Math.random()*.8)+'s';
+    piece.style.transform=`rotate(${Math.random()*360}deg)`;
+    document.body.appendChild(piece);
+    setTimeout(()=>piece.remove(),5600);
+  }
+}
+function finishGame(){
+  if(completed!==17) return;
+  finished=true;
+  const score=Object.values(answers).filter(a=>a.correct).length;
+  const pct=Math.round(score/17*100);
+  document.getElementById('finalScore').textContent=`${score}/17`;
+  document.getElementById('percentage').textContent=`${pct}% correct`;
+  let title='Good effort, Adverb Detective!';
+  let message='You completed every mission. Review the explanations and try again to improve your score.';
+  let trophy='🎉';
+  if(pct===100){title='PERFECT! You are an Adverb Master!';message='Outstanding! You identified adverbs and used the correct word order in every sentence.';trophy='🏆';}
+  else if(pct>=80){title='Excellent investigation!';message='You have a strong understanding of adverbs and their position. Keep it up!';trophy='🥇';}
+  else if(pct>=60){title='Great progress!';message='You are getting more confident. Review the feedback and keep practising.';trophy='🌟';}
+  document.getElementById('resultTitle').textContent=title;
+  document.getElementById('resultMessage').textContent=message;
+  document.getElementById('trophy').textContent=trophy;
+  const result=document.getElementById('result');
+  result.classList.add('show');
+  document.getElementById('finishBtn').disabled=true;
+  result.scrollIntoView({behavior:'smooth',block:'center'});
+  launchConfetti();
+}
+function restart(){
+  Object.keys(answers).forEach(k=>delete answers[k]);
+  finished=false;
+  document.querySelectorAll('button.option').forEach(btn=>{
+    btn.disabled=false;btn.classList.remove('correct','wrong');
+  });
+  document.querySelectorAll('.feedback').forEach(el=>{el.textContent='';el.className='feedback';});
+  document.getElementById('result').classList.remove('show');
+  document.getElementById('result').style.display='none';
+  // Restore display for subsequent completion.
+  document.getElementById('result').style.display='';
+  updateProgress();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+document.getElementById('finishBtn').addEventListener('click',finishGame);
+document.getElementById('restartBtn').addEventListener('click',restart);
+document.getElementById('playAgainBtn').addEventListener('click',restart);
+updateProgress();
+</script>
+</body>
+</html>
